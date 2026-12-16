@@ -1,5 +1,6 @@
 -- Práctica 05: Listas por Recursión
 -- Fernando Alexei Santillan Rodriguez
+module Practica5 where
 
 import Data.Char
 
@@ -15,3 +16,31 @@ hollerBack :: String -> String
 
 hollerBack "" = ""
 hollerBack (x:xs) = toUpper(x):hollerBack(xs)
+
+{- (2) Funcion: decimalBinario
+
+Descripcion: Toma un entero y devuelve una lista de enteros con la notacion binaria del numero
+
+Uso:
+decimalBinario 10 -> [1, 0, 1, 0]
+-}
+
+decimalBinario :: Int -> [Int]
+
+decimalBinario 0 = [0]
+decimalBinario 1 = [1]
+decimalBinario x = decimalBinario(div x 2) ++ [(mod x 2)]
+
+{- (3) Funcion: replica
+
+Descripcion: Toma un entero x y un entero n y devuelve una lista que consta de
+n apariciones de x.
+
+Uso:
+replica 2 5 -> [2, 2, 2, 2, 2]
+-}
+
+replica :: Int -> Int -> [Int]
+
+replica 0 x = []
+replica n x = (x):(replica (n - 1) x)
