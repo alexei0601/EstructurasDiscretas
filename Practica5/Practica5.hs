@@ -44,3 +44,17 @@ replica :: Int -> Int -> [Int]
 
 replica 0 x = []
 replica n x = (x):(replica (n - 1) x)
+
+{- (4) Funcion: recuperaElemento
+
+Descripcion: Toma una lista y devuelve el elemento del índice especificado en la lista.
+
+Uso:
+recupera [2 ,4 ,6] 1 -> 4
+-}
+
+recupera :: [Int] -> Int -> Int
+
+recupera [] n = error "Indice fuera de rango o la lista esta vacia"
+recupera (x:xs) 0 = x
+recupera (x:xs) n = recupera xs (n - 1)
