@@ -42,8 +42,8 @@ replica 2 5 -> [2, 2, 2, 2, 2]
 
 replica :: Int -> Int -> [Int]
 
-replica 0 x = []
-replica n x = (x):(replica (n - 1) x)
+replica 0 n = []
+replica x n = (x):(replica (n - 1) x)
 
 {- (4) Funcion: recuperaElemento
 
@@ -53,8 +53,8 @@ Uso:
 recupera [2 ,4 ,6] 1 -> 4
 -}
 
-recupera :: [Int] -> Int -> Int
+recuperaElemento :: [Int] -> Int -> Int
 
-recupera [] n = error "Indice fuera de rango o la lista esta vacia"
-recupera (x:xs) 0 = x
-recupera (x:xs) n = recupera xs (n - 1)
+recuperaElemento [] n = error "Indice fuera de rango o la lista esta vacia"
+recuperaElemento (x:xs) 0 = x
+recuperaElemento (x:xs) n = recuperaElemento xs (n - 1)
