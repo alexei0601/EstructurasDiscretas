@@ -58,3 +58,9 @@ recuperaElemento :: [Int] -> Int -> Int
 recuperaElemento [] n = error "Indice fuera de rango o la lista esta vacia"
 recuperaElemento (x:xs) 0 = x
 recuperaElemento (x:xs) n = recuperaElemento xs (n - 1)
+
+rota :: [Int] -> Int -> [Int]
+
+rota [] n = []
+rota (x:xs) 0 = x:xs
+rota (x:xs) n = rota (xs ++ [x]) (n - 1)
