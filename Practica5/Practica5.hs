@@ -3,6 +3,7 @@
 module Practica5 where
 
 import Data.Char
+import Auxiliar
 
 {- (1) Funcion: hollerBack
 
@@ -17,19 +18,19 @@ hollerBack :: String -> String
 hollerBack "" = ""
 hollerBack (x:xs) = toUpper(x):hollerBack(xs)
 
-{- (2) Funcion: decimalBinario
+{- (2) Funcion: decimal_binario
 
 Descripcion: Toma un entero y devuelve una lista de enteros con la notacion binaria del numero
 
 Uso:
-decimalBinario 10 -> [1, 0, 1, 0]
+decimal_binario 10 -> [1, 0, 1, 0]
 -}
 
-decimalBinario :: Int -> [Int]
+decimal_binario :: Int -> [Int]
 
-decimalBinario 0 = [0]
-decimalBinario 1 = [1]
-decimalBinario x = decimalBinario(div x 2) ++ [(mod x 2)]
+decimal_binario 0 = [0]
+decimal_binario 1 = [1]
+decimal_binario x = decimal_binario(div x 2) ++ [(mod x 2)]
 
 {- (3) Funcion: replica
 
@@ -42,8 +43,8 @@ replica 2 5 -> [2, 2, 2, 2, 2]
 
 replica :: Int -> Int -> [Int]
 
-replica 0 n = []
-replica x n = (x):(replica (n - 1) x)
+replica x 0 = []
+replica x n = x : replica x (n - 1)
 
 {- (4) Funcion: recuperaElemento
 
@@ -72,7 +73,9 @@ rota :: [Int] -> Int -> [Int]
 
 rota [] n = []
 rota (x:xs) 0 = x:xs
-rota (x:xs) n = rota (xs ++ [x]) (n - 1)
+rota xs n
+  | n > 0 = rota (moverIzquierda xs) (n - 1)
+  | otherwise = rota (moverDerecha xs) (n + 1)
 
 {- (6) Funcion: extranio
 
