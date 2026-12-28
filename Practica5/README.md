@@ -18,5 +18,5 @@ Mi ejercicio favorito fue la funcion `decimal_binario`.
 La recursion de cola consiste en diseñar funciones recursivas donde la llamada recursiva sea la ultima operacion con el fin de evirtar mantener operaciones pendientes entre llamadas.
 
 ### Cuál es la relación entre las funciones de orden superior foldr y foldl con este tipo de recursión?
-1
+
 Las funciones foldr y foldl se relacionan con la recursion de cola porque ambas permiten recorrer y reducir listas mediante aplicaciones sucesivas de una funcion. Sin embargo, foldr generalmente no utiliza recursion de cola, ya que necesita completar las operaciones pendientes despues de procesar los elementos restantes. En cambio, foldl utiliza un acumulador que se actualiza en cada iteracion y cuya llamada recursiva es la ultima operacion, por lo que sigue el principio de la recursion de cola.
